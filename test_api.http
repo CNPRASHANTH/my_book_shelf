@@ -1,0 +1,51 @@
+### Welcome
+GET https://animated-waffle-v6p59wrp4g53xjwq-5000.app.github.dev/
+
+### Get all books
+GET https://animated-waffle-v6p59wrp4g53xjwq-5000.app.github.dev/books
+
+### Get a single book
+GET https://animated-waffle-v6p59wrp4g53xjwq-5000.app.github.dev/books/1
+
+### Get non-existent book (expect 404)
+GET https://animated-waffle-v6p59wrp4g53xjwq-5000.app.github.dev/books/999
+
+### Create a new book (valid)
+POST https://animated-waffle-v6p59wrp4g53xjwq-5000.app.github.dev/books
+Content-Type: application/json
+
+{
+    "title": "Neuromancer",
+    "author": "William Gibson",
+    "year": 1984,
+    "genre": "Cyberpunk"
+}
+
+### Create a book (missing required fields - expect 400)
+POST https://animated-waffle-v6p59wrp4g53xjwq-5000.app.github.dev/books
+Content-Type: application/json
+
+{
+    "year": 2000
+}
+
+### Delete a book
+DELETE https://animated-waffle-v6p59wrp4g53xjwq-5000.app.github.dev/books/3
+
+### Update a book
+PUT https://animated-waffle-v6p59wrp4g53xjwq-5000.app.github.dev/books/1
+Content-Type: application/json
+
+{
+    "title": "The power of your subconscious mind",
+    "year": 2001
+}
+
+### Update non-existent book (expect 404)
+PUT https://animated-waffle-v6p59wrp4g53xjwq-5000.app.github.dev/books/999
+Content-Type: application/json
+
+{
+    "title": "Ghost Book"
+}
+
